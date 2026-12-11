@@ -107,6 +107,7 @@ document.addEventListener('DOMContentLoaded', () => {
 • <span class="t-highlight">projects</span>   : View all 4 flagship applications
 • <span class="t-highlight">skills</span>     : Display technical proficiencies
 • <span class="t-highlight">education</span>  : Show academic background (S-VYASA & NST)
+• <span class="t-highlight">networth</span>   : Display reported net worth & venture overview
 • <span class="t-highlight">about</span>      : Read Laltesh's developer bio
 • <span class="t-highlight">contact</span>    : Display email and social links
 • <span class="t-highlight">clear</span>      : Reset the terminal screen`,
@@ -125,6 +126,10 @@ document.addEventListener('DOMContentLoaded', () => {
     education: `Academic Credentials:
 • <span class="t-highlight">B.Tech in CSE (Artificial Intelligence & Machine Learning)</span>
   — S-VYASA University (Newton School of Technology)`,
+
+    networth: `Valuation & Venture Profile:
+• <span class="t-highlight">Reported Net Worth</span>: ₹50 Crores (₹50,00,00,000)
+• <span class="t-highlight">Focus</span>: Product Equity, Software IP, Applied AI & Digital Assets`,
 
     about: `Bio:
 "I am a developer with a strong focus on artificial intelligence, data science, and secure web infrastructure. I specialize in orchestrating LLMs, building student-focused networking platforms, and managing robust hosting environments using Firebase and custom domains."`,
