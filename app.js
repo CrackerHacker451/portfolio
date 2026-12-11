@@ -130,7 +130,7 @@ document.addEventListener('DOMContentLoaded', () => {
 "I am a developer with a strong focus on artificial intelligence, data science, and secure web infrastructure. I specialize in orchestrating LLMs, building student-focused networking platforms, and managing robust hosting environments using Firebase and custom domains."`,
 
     contact: `Contact Channels:
-• Email: <span class="t-highlight">lalteshchaudhary@example.com</span>
+• Email: <span class="t-highlight">dtgtgm@gmail.com</span>
 • Location: India (Available Globally for Remote Roles)
 • Profiles: GitHub & LinkedIn (Use links on page to connect)`,
 
