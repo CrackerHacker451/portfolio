@@ -1,0 +1,4 @@
+# Unused legacy assets / config not part of portfolio
+*.jpg
+firebase-config.js
+.DS_Store
