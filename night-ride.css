@@ -1,0 +1,15 @@
+#watch-ride{display:block;width:100%;position:relative;background:#130f19;border:1px solid #b76c46;border-radius:18px;overflow:hidden;box-shadow:0 22px 65px #09050966;padding:0;cursor:pointer;color:#fff3cf;transition:transform .3s}
+#watch-ride:hover{transform:translateY(-4px)}
+#ride-cover{display:block;width:100%;height:auto}
+.ride-caption,.ride-bar{display:flex;align-items:center;gap:14px;font:600 13px/1.4 var(--sans)}
+.ride-caption{justify-content:space-between;padding:19px 20px;background:linear-gradient(95deg,#2f191a,#130f19)}
+.ride-caption span,#ride-time{font:12px var(--mono);color:#ffce9c}
+html.riding{overflow:hidden}
+#ride-dialog{position:fixed;inset:0;padding:0;border:0;margin:0;background:transparent;color:#fff2d8;width:100%;max-width:none;height:100%;max-height:none;overflow:hidden}
+#ride-dialog::backdrop{background:transparent}
+#ride-scene{display:block;width:100%;height:100%}
+.ride-bar{position:absolute;inset:auto 4vw max(3vh,env(safe-area-inset-bottom)) 4vw;justify-content:space-between}
+.ride-bar button{padding:12px 10px;color:#fff6e3;font:600 14px var(--sans);cursor:pointer;border:0;background:transparent;text-shadow:0 1px 4px #000,0 0 12px #000}
+.ride-bar button:hover{color:#ffcb88}
+#ride-dialog button:focus-visible,#watch-ride:focus-visible{outline:2px solid #ffcb88;outline-offset:1px}
+@media(prefers-reduced-motion:reduce){#watch-ride:hover{transform:none}}
