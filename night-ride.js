@@ -49,14 +49,9 @@ function glow(h,x,y,r,a=1){
   g.addColorStop(0,'#'+h);g.addColorStop(.35,'#'+h+'59');g.addColorStop(1,'#'+h+'00');
   box(g,x-r,y-r,2*r,2*r,a)
 }
-function txt(s,y,size,h,delay){
-  const u=S(delay,.48);c.globalAlpha=u;c.fillStyle=ink(h);c.textAlign='center';
-  c.font='bold '+size+'px Impact, sans-serif';c.fillText(s,0,y+24*(1-u),1050);c.globalAlpha=1;
-}
-
 function sky() {
   let R, h, i, j, u, x, y;
-  box(grad(-100, 500, '231c56', '874779', 'fa705c', 'ffcc65'), -400, -300, 2100, 1200);
+  box(grad(-100, 500, '231c56', '874779', 'fa705c', 'ffcc65'), -1600, -2600, 4600, 3350);
   glow('ffb735', 880, 311, 410);
   e('fff2ac', 880, 311, 129);
   for (const i of range(8)) {
@@ -94,7 +89,7 @@ function sky() {
     y = R.randrange(435, 482);
     e('241931', x, y, 26, R.randrange(4, 23));
   }
-  box(grad(490, 740, '604056', '161529'), -400, 490, 2100, 500);
+  box(grad(490, 740, '604056', '161529'), -1600, 490, 4600, 2900);
   for (const y of [489, 497, 516, 680]) {
     box((y != 497 ? 'ffac69' : K), -400, y, 2100, 5);
   }
@@ -297,37 +292,6 @@ function king() {
   pop();
 }
 
-function title() {
-  let i, j, u, v;
-  u = S(17.45, 0.58);
-  v = S(18.1, 1.22);
-  if (!u) {
-    return;
-  }
-  push((585 + (55 * v)), (192 + (168 * v)), (u * (0.18 + (0.82 * v))));
-  box('081321', -655, -375, 1310, 750, (0.89 + (0.11 * v)));
-  glow('09655f', 0, 0, 650, 0.41);
-  for (const i of range(-16, 17)) {
-    l(M, 1, (i * 48), -368, (i * 48), 368, {a: 0.055});
-    l(M, 1, -670, (i * 48), 670, (i * 48), {a: 0.055});
-  }
-  for (const i of [-1, 1]) {
-    for (const j of [-1, 1]) {
-      l(M, 4, (504 * i), (289 * j), (565 * i), (289 * j), (565 * i), (228 * j));
-    }
-  }
-  for (const i of range(64)) {
-    e(M, (((i * 127) % 1260) - 630), (355 - (((i * 79) + (T * 28)) % 710)), (1 + (i % 2)), {a: 0.36});
-  }
-  txt('P O R T F O L I O    /    0 1', -181, 26, M, 17.5);
-  txt('LALTESH', -38, 157, W, 17.6);
-  txt('CHAUDHARY', 108, 171, M, 17.78);
-  txt('DEVELOPER    /    BUILDER    /    PROBLEM SOLVER', 188, 31, W, 18.92);
-  l(G, 4, -40, 235, 40, 235, {a: S(19.25)});
-  pop();
-}
-
-
 // The pedals drive two articulated legs. The back leg passes behind the frame.
 const orange='fe7033',steel='596887',cyan='50fbef',red='ff3057';
 function limb(x,y,j,k,u,v,color){
@@ -456,12 +420,28 @@ function frame(time,poster=false){
   T=time;random=rng(1+Math.floor(time*12));c.lineJoin='round';
   const stop=S(3.14,.6);
   const shake=16*(S(12.61,.1)-S(12.75,.68)+S(20.61,.09)-S(20.7,.45));
-  const zoom=poster?1.49:1+.54*(1-S(2.8,1.6))+.49*(S(10.4,1.15)-S(11.92,.68))+.28*(S(22,1.65)-S(24.7,.6));
+  const w=stage.width,h=stage.height;
+  // Keep the stage in world coordinates. Portrait shots track the rider,
+  // then widen to frame the squad and extend the sky above the road.
+  const portrait=Math.max(0,Math.min(1,(1.6-w/h)/.85));
+  const wide=S(2.9,1.55),close=S(10.4,1.15)-S(11.92,.68);
+  const span=1220-portrait*(620-300*wide+240*close);
+  const scale=poster?1:Math.min(w/span,h/640);
+  c.setTransform(1,0,0,1,0,0);
+  c.clearRect(0,0,w,h);
+  c.translate(w/2,h/2);c.scale(scale,scale);c.translate(-640,-360);
+  const zoom=poster?1.49:1+.54*(1-wide)*(1-portrait)+.49*(S(10.4,1.15)-S(11.92,.68))+.28*(S(22,1.65)-S(24.7,.6));
   push(640+shake*sin(time*121),360+shake*cos(time*95),zoom);
   if(poster)c.translate(-601,-404);
-  else c.translate(-640+221*(1-S(2.8,1.6))+157*(S(10.4,1.15)-S(11.92,.68))-157*(S(22,1.65)-S(24.7,.6)),-360-96*(1-S(2.8,1.6)));
+  else {
+    const chase=419-portrait*(317-179*S(.4,2.6));
+    const focus=640+portrait*(120*wide-62*S(14,2));
+    const center=chase*(1-wide)+focus*wide;
+    c.translate(-center+(center-500)*close-157*(S(22,1.65)-S(24.7,.6)),
+      -362-84*(1-wide)-50*portrait+55*S(15,2)-48*S(18,1));
+  }
   sky();
-  box('130e29',-500,-400,2300,1700,.28*S(4,1)+.42*S(15,3));
+  box('130e29',-1600,-2600,4600,5900,.28*S(4,1)+.42*S(15,3));
   const distance=488*(1-(1-Math.min(1,time/3.2))**2);
   bike(poster?525:-260+distance,distance/91,time<3.15);
   if(time>=3.15){
@@ -485,12 +465,24 @@ function frame(time,poster=false){
   T=time-7;
   if(T>=8){portal();king();hammer()}
   pop();
-  if(T>17.45)title();
+  // Cut a growing window through the scene into the real homepage.
+  if(time>24.4){
+    const u=S(17.4,2.4);
+    c.setTransform(1,0,0,1,0,0);
+    const x=w*(.43+.07*u),y=h*(.41+.09*u),r=Math.hypot(w,h)*.56*u;
+    c.save();
+    c.globalCompositeOperation='destination-out';
+    e(W,x,y,r);c.restore();
+    e(null,x,y,r,{k:G,w:7});e(null,x,y,r+11,{k:W,w:2});
+    for(let i=0;i<80;i++){
+      const a=i*2.4+time*.72,dx=cos(a),dy=sin(a);
+      l(i%2?G:W,3,x+r*dx,y+r*dy,x+(r+i%27)*dx-12*dy,y+(r+i%27)*dy+12*dx)
+    }
+  }
 }
 const dialog=document.querySelector('#ride-dialog'),watch=document.querySelector('#watch-ride');
-const pause=document.querySelector('#ride-pause'),sound=document.querySelector('#ride-sound');
-const meter=document.querySelector('#ride-progress'),clock=document.querySelector('#ride-time');
-const duration=29;
+const sound=document.querySelector('#ride-sound');
+const duration=26.8;
 let running=false,start=0,elapsed=0,raf,last=-1,ctx,master;
 const cues=[...shots.map(t=>[t,870,115,.12]),...incoming.map(t=>[t,470,100,.2]),
   [1,830,690,.28],[1.24,1020,835,.32],[11.4,185,75,.28],[12,85,420,.69],
@@ -512,43 +504,43 @@ function tick(now){
       for(const [at,a,b,d] of cues)if(at>elapsed&&at<=t)tone(a,b,d);
       if(Math.floor(t*3)!==Math.floor(elapsed*3)){const f=[73,110,147,110,65,98,130,98][Math.floor(t*3)%8];tone(f,f,.27)}
     }
-    elapsed=t;last=Math.floor(t*24);frame(t);meter.value=t;
-    clock.textContent='0:'+String(Math.floor(t)).padStart(2,'0')+' / 0:29'
+    elapsed=t;last=Math.floor(t*24);frame(t);
   }
   raf=requestAnimationFrame(tick)
 }
+function fit(){
+  const ratio=Math.min(2,devicePixelRatio,2000/Math.max(dialog.clientWidth,dialog.clientHeight));
+  stage.width=Math.max(1,Math.round(dialog.clientWidth*ratio));
+  stage.height=Math.max(1,Math.round(dialog.clientHeight*ratio));
+  frame(elapsed)
+}
 function show(){
-  elapsed=0;last=-1;running=true;pause.textContent='Pause';
+  elapsed=0;last=-1;running=true;
   dialog.showModal();document.documentElement.classList.add('riding');
-  start=performance.now();raf=requestAnimationFrame(tick)
+  fit();start=performance.now();raf=requestAnimationFrame(tick)
 }
-function toggle(){
-  running=!running;pause.textContent=running?'Pause':'Resume';
-  if(running){start=performance.now()-elapsed*1000;ctx?.resume();raf=requestAnimationFrame(tick)}
-  else{cancelAnimationFrame(raf);ctx?.suspend()}
-}
-pause.onclick=toggle;
+window.addEventListener('resize',()=>{if(dialog.open)fit()});
 sound.onclick=()=>{
   if(!ctx){
     ctx=new AudioContext();master=ctx.createGain();master.connect(ctx.destination);master.gain.value=0
   }
   if(running)ctx.resume();master.gain.value=master.gain.value?0:.75;
+  sound.setAttribute('aria-pressed',String(!!master.gain.value));
   sound.textContent=master.gain.value?'Sound on':'Sound off';
 };
-document.addEventListener('visibilitychange',()=>{if(document.hidden&&running)toggle()});
+document.addEventListener('visibilitychange',()=>{
+  if(!dialog.open)return;
+  if(document.hidden){running=false;cancelAnimationFrame(raf);ctx?.suspend()}
+  else if(!running){running=true;start=performance.now()-elapsed*1000;ctx?.resume();raf=requestAnimationFrame(tick)}
+});
 document.querySelector('#ride-skip').onclick=()=>dialog.close();
 dialog.onclose=()=>{
   running=false;cancelAnimationFrame(raf);ctx?.close();ctx=null;
-  sound.textContent='Sound off';document.documentElement.classList.remove('riding');
-  watch.querySelector('strong').textContent='Replay intro';
-  if(!matchMedia('(prefers-reduced-motion: reduce)').matches)document.querySelector('#top').animate([{opacity:.2,transform:'translateY(12px)'},{opacity:1,transform:'none'}],{duration:440});
+  sound.textContent='Sound off';sound.setAttribute('aria-pressed','false');
+  document.documentElement.classList.remove('riding');
 };
 frame(2.68,true);
 document.querySelector('#ride-cover').getContext('2d').drawImage(stage,0,0);
 watch.onclick=show;
-try{
-  if(!location.hash&&!sessionStorage.getItem('bbx-ride-v1')&&!matchMedia('(prefers-reduced-motion: reduce)').matches){
-    sessionStorage.setItem('bbx-ride-v1','1');show()
-  }
-}catch{/* Playback stays available if storage is blocked. */}
+if((!location.hash||location.hash==='#top')&&!matchMedia('(prefers-reduced-motion: reduce)').matches)show();
 })();
